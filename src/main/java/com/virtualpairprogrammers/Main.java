@@ -47,7 +47,11 @@ public class Main {
         inputData1.add(43);
 
         JavaRDD<Integer> myRDD1 = sc.parallelize(inputData1);
-        JavaRDD<Double> result1 = myRDD1.map((v1)->Math.sqrt(v1));
+        JavaRDD<Double> result1 = myRDD1.map((v -> new IntegerSqaured(v)));
+
+
+//        IntegerSqaured i = new IntegerSqaured(9);
+
 
         result1.collect().forEach(System.out::println);
 
@@ -58,6 +62,9 @@ public class Main {
         JavaRDD<Integer> single = myRDD1.map(v->1);
         Integer c = single.reduce((a,b)->a+b);
         System.out.println(c);
+
+        //Tuples in Scala
+        //Java doesn't have tuples, but we can use the Tuple2 class from the Scala library to achieve a similar result.
 
 
         sc.close();
